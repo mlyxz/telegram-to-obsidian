@@ -1,0 +1,46 @@
+# Copy this file to config/config.yaml and fill in the values below.
+# config/config.yaml is gitignored.
+
+# ─── Telegram bot ────────────────────────────────────────────────
+# Name of the environment variable that holds the bot token.
+# The token itself goes in .env (see .env.example) — never in this file.
+telegram_token_env: "TELEGRAM_BOT_TOKEN"
+
+# Whitelist of numeric Telegram user IDs allowed to write memos.
+# Get your own ID by messaging @userinfobot on Telegram.
+# REQUIRED: the bot will refuse to start if this list is empty.
+telegram_allowed_users:
+  # - 123456789
+
+# ─── Obsidian vault ──────────────────────────────────────────────
+# Absolute path to your vault. On macOS with iCloud-synced Obsidian this
+# typically looks like:
+#   /Users/<you>/Library/Mobile Documents/iCloud~md~obsidian/Documents/<vault-name>
+# The "~md~obsidian" portion is not a typo — it's how macOS represents
+# iCloud container paths.
+vault_path: "/absolute/path/to/your/vault"
+
+# ─── Daily note layout ───────────────────────────────────────────
+# Folder inside the vault where daily notes live. Leave empty ("") if your
+# daily notes sit at the vault root.
+daily_note_folder: "0 Journal/Daily"
+
+# Filename format using Obsidian's date tokens:
+#   YYYY = 4-digit year, MM = month, DD = day, dddd = weekday name
+# Examples:
+#   "YYYY/MM/YYYY-MM-DD"  →  2026/04/2026-04-18.md   (year/month subfolders)
+#   "YYYY-MM-DD"          →  2026-04-18.md           (flat)
+daily_note_format: "YYYY-MM-DD"
+daily_note_extension: ".md"
+
+# ─── Memo section ────────────────────────────────────────────────
+# Exact line in the daily note above which new memos are inserted.
+# Matched exactly after trimming whitespace, so "# MEMOS", "## Memos",
+# and "# memos" are all different.
+memo_section_header: "# MEMOS"
+
+# Optional: relative path (from vault_path) to a Templater template used
+# when the daily note for today doesn't exist yet. Templater {{date:...}}
+# tokens are expanded. Leave empty ("") to fall back to a minimal note with
+# just a `date:` frontmatter.
+journal_template: ""

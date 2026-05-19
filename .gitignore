@@ -1,0 +1,22 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Your actual config (only the example is committed)
+config/config.yaml
+
+# Runtime / logs
+logs/
+*.log
+
+# macOS / Python noise
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+
+# Local IDE / AI state
+.claude/
+.vscode/
+.idea/

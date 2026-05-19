@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Before loading:
+    1. Replace EVERY occurrence of /ABSOLUTE/PATH/TO/REPO with the actual
+       path where you cloned this repo (e.g. /Users/yourname/Developer/memo_system).
+    2. Replace /usr/bin/python3 with the Python interpreter that has the
+       project's dependencies installed (run `which python3` to find it).
+       If you use pyenv/conda/Homebrew Python, this will not be /usr/bin/python3.
+    3. Save this file (with .plist, not .plist.example) into
+       ~/Library/LaunchAgents/com.user.memobot.plist
+    4. Load it: launchctl load ~/Library/LaunchAgents/com.user.memobot.plist
+
+  The bot reads its token from <repo>/.env at runtime — no token belongs
+  in this file.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.memobot</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/ABSOLUTE/PATH/TO/REPO/scripts/telegram_bot.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/ABSOLUTE/PATH/TO/REPO</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/memobot.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/memobot.error.log</string>
+</dict>
+</plist>
